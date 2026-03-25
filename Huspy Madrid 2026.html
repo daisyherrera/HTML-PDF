@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Huspy — Gestión Propiedades Madrid 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #F5F3EF; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: #F5F3EF;
+  }
+
+  @media print {
+    body { margin: 0; }
+    .page { width: 100%; margin: 0; }
+    @page { margin: 0; size: A4; }
+  }
+
+  /* HEADER */
+  .header {
+    background: #D55941;
+    padding: 28px 14mm 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .header-city {
+    font-size: 10px; font-weight: 500; letter-spacing: 2px;
+    color: rgba(255,255,255,0.55); text-transform: uppercase; margin-bottom: 10px;
+  }
+  .header-title {
+    font-size: 30px; font-weight: 800; color: #fff;
+    line-height: 1.08; text-transform: uppercase; letter-spacing: -0.5px;
+  }
+  .header-title em { font-style: italic; font-weight: 300; }
+  .header-sub { font-size: 11.5px; color: rgba(255,255,255,0.65); margin-top: 8px; line-height: 1.5; }
+  .header-logo { font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.5px; flex-shrink: 0; margin-left: 20px; margin-top: 2px; }
+
+  /* BODY */
+  .body { padding: 32px 14mm; }
+
+  .intro { font-size: 13px; line-height: 1.75; color: #0D0D0D; margin-bottom: 20px; }
+
+  .arrow-item { display: flex; gap: 13px; align-items: flex-start; margin-bottom: 13px; }
+  .arrow-circle {
+    flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+    border: 1.5px solid #0D0D0D; display: flex; align-items: center;
+    justify-content: center; font-size: 11px; color: #0D0D0D; margin-top: 1px;
+  }
+  .arrow-text { font-size: 12.5px; line-height: 1.7; color: #0D0D0D; }
+  .arrow-text strong { font-weight: 700; }
+
+  .table-label {
+    font-size: 9px; font-weight: 700; letter-spacing: 1.8px;
+    text-transform: uppercase; color: #777; margin-bottom: 7px; margin-top: 20px;
+  }
+  .table-label span { font-weight: 400; font-size: 8px; letter-spacing: 0.3px; color: #AAA; text-transform: none; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+
+  .card-black { background: #0D0D0D; border-radius: 7px; padding: 14px; }
+  .card-black .amount { font-size: 26px; font-weight: 800; color: #fff; line-height: 1; margin-bottom: 5px; }
+  .card-black .tipo { font-size: 10.5px; color: #888; }
+
+  .card-white { background: #fff; border: 1.5px solid #DDDDDD; border-radius: 7px; padding: 14px; }
+  .card-white .amount { font-size: 26px; font-weight: 800; color: #0D0D0D; line-height: 1; margin-bottom: 5px; }
+  .card-white .tipo { font-size: 10.5px; color: #888; }
+
+  .hr { border: none; border-top: 1px solid #CCCCCC; margin: 24px 0; }
+
+  .section-title { font-size: 18px; font-weight: 800; color: #0D0D0D; line-height: 1.2; margin-bottom: 5px; }
+  .section-title em { font-style: italic; font-weight: 300; }
+  .section-sub { font-size: 12px; color: #444; margin-bottom: 13px; }
+
+  .check-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+  .check-box {
+    flex-shrink: 0; width: 15px; height: 15px; border: 1.5px solid #0D0D0D;
+    border-radius: 3px; margin-top: 1px; display: flex; align-items: center; justify-content: center;
+  }
+  .check-text { font-size: 12px; line-height: 1.6; color: #0D0D0D; }
+
+  .bullet-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+  .bullet-dot { flex-shrink: 0; width: 4px; height: 4px; border-radius: 50%; background: #0D0D0D; margin-top: 6px; }
+  .bullet-text { font-size: 12px; line-height: 1.65; color: #0D0D0D; }
+
+  .footer {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid #CCCCCC; margin-top: 28px; padding-top: 13px;
+  }
+  .footer-logo { font-size: 14px; font-weight: 800; letter-spacing: -0.3px; color: #0D0D0D; }
+  .footer-date { font-size: 10.5px; color: #888; }
+
+  /* Print button */
+  .print-btn {
+    display: block; margin: 20px auto; padding: 12px 32px;
+    background: #D55941; color: #fff; border: none; border-radius: 8px;
+    font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  @media print { .print-btn { display: none; } }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">⬇ Descargar / Imprimir como PDF</button>
+
+<div class="page">
+
+  <div class="header">
+    <div>
+      <div class="header-city">Madrid &nbsp;·&nbsp; 20 Enero – 10 Abril 2026</div>
+      <div class="header-title">El momento de los que <em>gestionan</em> bien</div>
+      <div class="header-sub">Un beneficio adicional para colaboradores que gestionan activamente su cartera</div>
+    </div>
+    <div class="header-logo">Huspy™</div>
+  </div>
+
+  <div class="body">
+
+    <p class="intro">Este programa está pensado para ti, como colaborador de Huspy, con un objetivo claro: recompensar a quienes acompañan al propietario hasta el precio que activa la demanda real.</p>
+
+    <div class="arrow-item">
+      <div class="arrow-circle">→</div>
+      <div class="arrow-text"><strong>Periodo de aplicación:</strong> Del 20 de enero al 10 de abril de 2026, ambos inclusive.</div>
+    </div>
+    <div class="arrow-item">
+      <div class="arrow-circle">→</div>
+      <div class="arrow-text"><strong>¿Cómo funciona?</strong> Si tienes una propiedad publicada y consigues que el propietario baje el precio, y esa bajada genera leads reales en los 7 días siguientes — Huspy te abona un incentivo igual al de una nueva captación.</div>
+    </div>
+
+    <div class="table-label">Incentivo de captación</div>
+    <div class="cards">
+      <div class="card-black"><div class="amount">€200</div><div class="tipo">No Exclusiva</div></div>
+      <div class="card-black"><div class="amount">€350</div><div class="tipo">Agente Único</div></div>
+      <div class="card-black"><div class="amount">€500</div><div class="tipo">Exclusiva</div></div>
+    </div>
+
+    <div class="table-label">Incentivo bajada de precio <span>(70% del incentivo de captación)</span></div>
+    <div class="cards">
+      <div class="card-white"><div class="amount">€140</div><div class="tipo">No Exclusiva</div></div>
+      <div class="card-white"><div class="amount">€245</div><div class="tipo">Agente Único</div></div>
+      <div class="card-white"><div class="amount">€350</div><div class="tipo">Exclusiva</div></div>
+    </div>
+
+    <hr class="hr">
+
+    <div class="section-title">¿Qué propiedades cuentan como <em>captación válida</em> de Calidad?</div>
+    <div class="section-sub">Para que una propiedad sea computable, debe cumplir todas las siguientes condiciones:</div>
+
+    <div class="check-item"><div class="check-box"><svg width="9" height="7" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#0D0D0D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text">Inmueble residencial — no aplica a locales, suelos u otros activos no residenciales.</div></div>
+    <div class="check-item"><div class="check-box"><svg width="9" height="7" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#0D0D0D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text">Captada dentro del periodo del programa (20 enero – 10 abril 2026).</div></div>
+    <div class="check-item"><div class="check-box"><svg width="9" height="7" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#0D0D0D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text">Permiso de publicación en Idealista.</div></div>
+    <div class="check-item"><div class="check-box"><svg width="9" height="7" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#0D0D0D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text">Visitable, con acceso confirmado para compradores.</div></div>
+    <div class="check-item"><div class="check-box"><svg width="9" height="7" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#0D0D0D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text">Nota de Encargo firmada con el propietario y validada con nota simple.</div></div>
+    <div class="check-item"><div class="check-box"><svg width="9" height="7" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#0D0D0D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text">No duplicada con otro colaborador.</div></div>
+    <div class="check-item"><div class="check-box"><svg width="9" height="7" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#0D0D0D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text">Fotografías profesionales agendadas en las primeras 48h desde la publicación.</div></div>
+    <div class="check-item"><div class="check-box"><svg width="9" height="7" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#0D0D0D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text">Valoración final dentro del 15% del valor de mercado (expertos Huspy).</div></div>
+
+    <hr class="hr">
+
+    <div class="section-title">¿Cómo y cuándo <em>se paga</em> el incentivo:</div>
+    <div style="height:11px"></div>
+    <div class="bullet-item"><div class="bullet-dot"></div><div class="bullet-text">El incentivo se paga mediante <strong>factura emitida por ti.</strong></div></div>
+    <div class="bullet-item"><div class="bullet-dot"></div><div class="bullet-text">El concepto de la factura deberá ser: <strong>"Special exceptions due to price reduct — Huspy"</strong></div></div>
+    <div class="bullet-item"><div class="bullet-dot"></div><div class="bullet-text">El pago se realizará una vez validada la bajada de precio y la reactivación de demanda por el equipo Huspy.</div></div>
+    <div class="bullet-item"><div class="bullet-dot"></div><div class="bullet-text">Plazo de 30 días desde la aprobación.</div></div>
+
+    <div class="footer">
+      <div class="footer-logo">Huspy™</div>
+      <div class="footer-date">huspy.com &nbsp;·&nbsp; Programa vigente del 20 enero al 10 abril 2026</div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
